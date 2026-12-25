@@ -1,0 +1,29 @@
+plugins { id "com.android.application" }
+android {
+    namespace "ge.nick.grammar"
+    compileSdk 34
+    signingConfigs {
+        release {
+            // Values come from the environment only; never write them here.
+            def path = System.getenv("KEYSTORE_FILE")
+            if (path) {
+                storeFile file(path)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (System.getenv("KEYSTORE_FILE")) signingConfig signingConfigs.release
+        }
+    }
+    defaultConfig {
+        applicationId "ge.nick.grammar"
+        minSdk 24
+        targetSdk 34
+        versionCode 7
+        versionName "1.6"
+    }
+}

@@ -1,0 +1,24 @@
+:root{--fs:19px;--lh:2.05}
+#text,#story{font-size:var(--fs);line-height:var(--lh)}
+#menu{position:absolute;left:-6px;width:40px;height:40px;padding:0;border:0;background:none;font-size:24px}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:.25s;z-index:20}
+#drawer,#page{position:fixed;top:0;bottom:0;left:0;background:var(--card);color:var(--fg);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transition:transform .25s,visibility .25s;transform:translateX(-100%);padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);box-sizing:border-box}
+#drawer{width:min(320px,85vw);z-index:21}
+#page{right:0;z-index:22;background:var(--bg);padding-inline:max(20px,calc(50% - 340px));line-height:1.7}
+.open#shade{opacity:1;visibility:visible}.open#drawer,.open#page{transform:none;visibility:visible}
+.locked{overflow:hidden}
+.dh{display:flex;justify-content:space-between;align-items:center;font-weight:600;padding-bottom:8px}
+#drawer .row{display:flex;gap:14px;align-items:center;width:100%;min-height:48px;padding:0 4px;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none;text-align:left}
+.set{padding:12px 4px;border-bottom:1px solid var(--bd);font-size:15px}
+.set input{width:100%;accent-color:var(--acc);height:32px}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.sp button{padding:8px 4px;font-size:14px}
+.sp button[aria-pressed=true]{background:var(--acc);color:var(--acct)}
+#page h2{font-size:22px}#page h3{font-size:16px;margin:20px 0 4px}
+#page select,#page textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;margin:4px 0 12px;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:10px}
+#page input{width:100%;box-sizing:border-box;font:inherit;padding:10px;margin:4px 0 12px;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:10px}
+#send{background:var(--acc);color:var(--acct)}
+.addr{text-align:center;margin-top:28px;font-size:14px}
+.soc{display:flex;justify-content:center;gap:14px}
+.soc a{width:46px;height:46px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--fg);display:flex;align-items:center;justify-content:center}
+.soc svg{width:22px;height:22px;fill:currentColor}
